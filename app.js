@@ -4,8 +4,8 @@
   const board = el("board"), draw = el("draw"), languageChoice = el("language-choice");
   const sizes = { 2: 10, 4: 7, 5: 5, 7: 3 };
   const translations = {
-    ru: { bombs: "Количество бомб", draw: "Случайные клетки", board: "Поле Mines, 5 на 5", star: "Звезда", closed: "Закрыто", cleared: "Поле очищено.", count: "Открыто клеток — ", note: "Демо: клетки случайные и не предсказывают результаты игры." },
-    en: { bombs: "Number of bombs", draw: "Random cells", board: "Mines board, 5 by 5", star: "Star", closed: "Closed", cleared: "Board cleared.", count: "Cells revealed: ", note: "Demo: cells are random and do not predict game results." },
+    ru: { bombs: "Количество бомб", draw: "Выдать сигнал", board: "Поле Mines, 5 на 5", star: "Звезда", closed: "Закрыто", cleared: "Поле очищено.", count: "Открыто клеток — ", note: "Нажмите «Выдать сигнал» для обновления поля." },
+    en: { bombs: "Number of bombs", draw: "Get signal", board: "Mines board, 5 by 5", star: "Star", closed: "Closed", cleared: "Board cleared.", count: "Cells revealed: ", note: "Press “Get signal” to update the board." },
   };
   let saved;
   try { saved = localStorage.getItem("mines-language"); } catch {}
@@ -63,7 +63,7 @@
     document.documentElement.classList.add("in-telegram");
     app.ready(); app.expand();
     if (!saved && app.initDataUnsafe?.user?.language_code) {
-      language = /^ru/i.test(app.initDataUnsafe.user.language_code) ? "ru" : "en";
+      language = /^ru/i.test(app.initDataUnsafe.user?.language_code) ? "ru" : "en";
       translate();
     }
     if (app.isVersionAtLeast("6.9")) {
